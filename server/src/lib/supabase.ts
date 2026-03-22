@@ -1,0 +1,14 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = process.env.SUPABASE_URL!;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+
+// Admin client (bypasses RLS)
+export const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
+
+// Create client with user's JWT (respects RLS)
+export function createUserClient(token: string) {
+  return createClient(supabaseUrl, process.env.SUPABASE_ANON_KEY!, {
+    global: { headers: { Authorization: `Bearer ${token}` } }
+  });
+}

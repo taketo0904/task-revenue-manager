@@ -1,0 +1,16 @@
+{
+  "name": "task-revenue-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "タスク・売上管理ツール - プロジェクト管理、議事録解析、見積・請求書、Slack連携",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "npm run dev -w client",
+    "dev:server": "npm run dev -w server",
+    "build": "npm run build -w client && npm run build -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
